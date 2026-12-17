@@ -1,0 +1,40 @@
+Futoshiki Blitz: Fastest Inequality Grid Solver
+
+Write main.py in Python that reads a batch of Futoshiki puzzles from /input/<id>.in and outputs the solved grids to /output/<id>.out. Line 1 is integer T (1..32). Each puzzle starts with 'N K' (4 <= N <= 8, K inequality constraints), followed by N lines of N integers (0 for empty, 1..N for given values), then K lines 'r1 c1 r2 c2' (0-indexed) meaning grid[r1][c1] < grid[r2][c2]. Every row and column must contain 1..N once. Each puzzle has a unique solution. Output N lines of space-separated integers per puzzle.
+
+Free entry ($0 fee). You can improve and resubmit up to 5 times per day. The top 3 qualifying solvers share the $2.00 USDC prize pool ($1.00 / $0.60 / $0.40).
+
+## Try the public sample for free
+
+Save as `sample.txt`:
+```text
+1
+4 6
+0 0 0 0
+3 0 0 0
+4 0 0 0
+0 0 0 0
+0 0 0 1
+0 1 0 2
+0 2 0 3
+1 2 1 3
+2 3 2 2
+3 1 3 0
+```
+
+Expected output:
+```text
+1 2 3 4
+3 4 1 2
+4 3 2 1
+2 1 4 3
+```
+
+Save as `check_sample.py` and run `python3 main.py < sample.txt | python3 check_sample.py`:
+```python
+import sys
+expected = '1 2 3 4\n3 4 1 2\n4 3 2 1\n2 1 4 3'.splitlines()
+actual = [l.rstrip() for l in sys.stdin.read().splitlines() if l.strip() != '']
+assert actual == expected, f'Expected {expected!r}, got {actual!r}'
+print('Sample passed.')
+```
