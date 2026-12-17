@@ -229,7 +229,7 @@ def run(data):
 
 def main():
     in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     try:
         names = [f for f in os.listdir(in_dir) if f.endswith(".in")]
     except OSError:
@@ -240,7 +240,7 @@ def main():
             data = fh.read()
         result = run(data)
         os.makedirs(out_dir, exist_ok=True)
-        with open(os.path.join(out_dir, name[:-3] + ".out"), "w") as fh:
+        with open(os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output", os.path.basename(name[:-3] + ".out")), "w") as fh:
             fh.write(result)
     else:
         sys.stdout.write(run(sys.stdin.buffer.read()))
